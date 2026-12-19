@@ -2,6 +2,7 @@
 
 import reflex as rx
 
+from portfolio.components import carousel
 from portfolio.data import profile
 from portfolio.pages.index import index
 from portfolio.styles.theme import BASE_STYLE, STYLESHEETS, THEME
@@ -11,7 +12,7 @@ app = rx.App(
     stylesheets=STYLESHEETS,
     style=BASE_STYLE,
     theme=THEME,
-    head_components=[scroll.SCRIPT],
+    head_components=[scroll.SCRIPT, carousel.SCRIPT],
 )
 
 app.add_page(index(), route="/", title=profile.NAME)

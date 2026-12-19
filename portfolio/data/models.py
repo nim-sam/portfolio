@@ -39,6 +39,23 @@ class Job:
     compact: bool = False  # True: one plain line (title, company, dates), no summary
 
 
+VIDEO_EXTENSIONS = (".mp4", ".webm", ".mov")
+
+
+@dataclass(frozen=True)
+class Media:
+    """One image, GIF or video shown in a project's carousel."""
+
+    src: str
+    alt: str = ""
+    aspect: str | None = None  # "width/height", reserves space before it loads
+    poster: str | None = None  # still frame shown before a video plays
+
+    @property
+    def is_video(self) -> bool:
+        return self.src.lower().endswith(VIDEO_EXTENSIONS)
+
+
 @dataclass(frozen=True)
 class Project:
     id: str
@@ -46,7 +63,7 @@ class Project:
     skills: list[str]
     description: str
     url: str | None  # repo / demo link; None renders the title without a link
-    points: list[str] = field(default_factory=list)
+    media: list[Media] = field(default_factory=list)  # empty: card doesn't expand
 
 
 @dataclass(frozen=True)
