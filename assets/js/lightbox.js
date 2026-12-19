@@ -25,7 +25,7 @@
 
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let box, frame, photo, img, shade, caption, counter, prevBtn, nextBtn, closeBtn;
+  let box, frame, photo, img, caption, counter, prevBtn, nextBtn, closeBtn;
   let source = null; // the source being browsed while open
   let index = 0;
   let returnFocus = null;
@@ -48,7 +48,7 @@
       <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">${icon('<path d="m15 18-6-6 6-6"/>')}</button>
       <figure class="lightbox-figure">
         <div class="lightbox-frame">
-          <div class="lightbox-photo"><img alt=""><div class="lightbox-shade"></div></div>
+          <div class="lightbox-photo"><img alt=""></div>
         </div>
         <figcaption><span class="lightbox-caption"></span><span class="lightbox-count"></span></figcaption>
       </figure>
@@ -56,7 +56,6 @@
     frame = box.querySelector(".lightbox-frame");
     photo = box.querySelector(".lightbox-photo");
     img = photo.querySelector("img");
-    shade = box.querySelector(".lightbox-shade");
     caption = box.querySelector(".lightbox-caption");
     counter = box.querySelector(".lightbox-count");
     prevBtn = box.querySelector(".lightbox-prev");
@@ -102,16 +101,12 @@
     photo.style.transition = "transform 0.12s ease-out";
     photo.style.transform =
       `rotateX(${(-dy * TILT).toFixed(2)}deg) rotateY(${(dx * TILT).toFixed(2)}deg) scale(0.985)`;
-    shade.style.opacity = "1";
-    shade.style.background =
-      `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(0,0,0,0.22), transparent 60%)`;
   }
 
   function release() {
     if (!settled) return;
     photo.style.transition = `transform 0.5s ${PICK_EASE}`;
     photo.style.transform = "";
-    shade.style.opacity = "0";
   }
 
   function show() {
@@ -160,7 +155,6 @@
     box.appendChild(ghost);
 
     settled = false;
-    shade.style.opacity = "0";
     show();
     if (!img.complete) await img.decode().catch(() => {});
 
@@ -265,7 +259,6 @@
     photo.style.opacity = "1";
     returnFocus = document.activeElement;
     settled = false;
-    shade.style.opacity = "0";
     show();
     if (!img.complete) await img.decode().catch(() => {});
 
@@ -295,7 +288,6 @@
     photo.style.opacity = "1";
     settled = false;
     if (src.reveal) src.reveal(i);
-    shade.style.opacity = "0";
     box.classList.remove("open");
     box.classList.add("closing"); // stays visible until the print has landed
     document.documentElement.style.overflow = "";

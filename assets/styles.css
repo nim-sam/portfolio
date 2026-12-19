@@ -99,13 +99,6 @@ body {
     -webkit-user-drag: none;
 }
 
-.lightbox-shade {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-}
 
 .lightbox-figure figcaption {
     display: flex;
