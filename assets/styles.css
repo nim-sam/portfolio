@@ -164,3 +164,26 @@ body {
         transition: none !important;
     }
 }
+
+/* Featured project sparkles (assets/js/sparkle.js): a small diamond glints on
+   the card's border and fades. Keep the duration in sync with LIFE there. */
+.sparkle {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--gray-12);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    filter: drop-shadow(0 0 3px var(--gray-11));
+    opacity: 0;
+    animation: sparkle 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes sparkle {
+    0%   { opacity: 0; transform: scale(0.2); }
+    45%  { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sparkle { display: none; }
+}

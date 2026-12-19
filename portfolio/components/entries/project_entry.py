@@ -82,10 +82,23 @@ def _header(project: Project, is_open=None) -> rx.Component:
     )
 
 
+def _featured_props(project: Project) -> dict:
+    """Featured cards get a lighter border and sparkles glinting on it."""
+    if not project.featured:
+        return {}
+    return {
+        "border_color": colors.BORDER_FEATURED,
+        "position": "relative",  # sparkles are placed on the border
+        "custom_attrs": {"data-sparkle": ""},
+    }
+
+
 def project_entry(project: Project) -> rx.Component:
     """Card that expands into a media carousel; static when there's no media."""
+    featured = _featured_props(project)
     if not project.media:
-        return entry_card(_header(project))
+        return entry_card(_header(project), **featured)
+    hover_border = colors.BORDER_FEATURED_HOVER if project.featured else colors.BORDER_STRONG
     return entry_card(
         collapsible(
             lambda is_open: _header(project, is_open),
@@ -95,6 +108,7 @@ def project_entry(project: Project) -> rx.Component:
             show_chevron=False,
         ),
         # Expandable cards respond to hover: stronger border, brighter hint.
-        _hover={"border_color": colors.BORDER_STRONG, "& .media-hint": {"color": colors.TEXT}},
+        _hover={"border_color": hover_border, "& .media-hint": {"color": colors.TEXT}},
         transition="border-color 0.15s",
+        **featured,
     )

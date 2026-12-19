@@ -2,7 +2,7 @@
 
 import reflex as rx
 
-from portfolio.components import carousel, chladni, lightbox, photo_stack
+from portfolio.components import carousel, chladni, lightbox, photo_stack, sparkle
 from portfolio.data import profile
 from portfolio.pages.index import index
 from portfolio.styles.theme import BASE_STYLE, FORCE_DARK_SCRIPT, STYLESHEETS, THEME
@@ -19,6 +19,7 @@ app = rx.App(
         carousel.SCRIPT,
         photo_stack.SCRIPT,
         chladni.SCRIPT,
+        sparkle.SCRIPT,
     ],
 )
 

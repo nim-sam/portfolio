@@ -36,6 +36,8 @@ BG_TRANSLUCENT = mix(BG, "transparent", 80)  # frosted navbar
 BORDER_SUBTLE = gray(5)  # page-level separators (navbar, footer)
 BORDER = gray(6)  # card and badge outlines
 BORDER_STRONG = gray(7)  # emphasized / hovered outlines
+BORDER_FEATURED = gray(8)  # featured project cards
+BORDER_FEATURED_HOVER = gray(9)
 
 # Text (highest → lowest emphasis)
 TEXT_STRONG = gray(12)  # names, titles
