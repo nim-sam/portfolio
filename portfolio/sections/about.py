@@ -1,29 +1,19 @@
-"""About section: a short personal statement."""
+"""About section: a sparse gallery of photo stacks."""
 
 import reflex as rx
 
-from portfolio.components.panel import panel
-from portfolio.data.about import ABOUT_BLOCKS
-from portfolio.data.models import AboutBlock
-from portfolio.styles import colors, fonts
-
-
-def _block(block: AboutBlock) -> rx.Component:
-    if block.lead:
-        return rx.markdown(block.text, font_family=fonts.DISPLAY)
-    return rx.markdown(block.text, font_size="14px", color=colors.TEXT)
+from portfolio.components.photo_stack import photo_stack
+from portfolio.data.gallery import GALLERY
 
 
 def about_section() -> rx.Component:
-    return rx.center(
-        rx.vstack(
-            rx.flex(
-                panel(*[_block(b) for b in ABOUT_BLOCKS], border_radius="2px"),
-                justify="between",
-                flex_wrap="wrap",
-                width="100%",
-            ),
-            width="100%",
-        ),
+    return rx.flex(
+        *[photo_stack(stack) for stack in GALLERY],
+        flex_wrap="wrap",
+        justify="center",  # a lone stack on its own row sits centered
+        align="start",
+        column_gap="clamp(48px, 12%, 140px)",  # generous gaps keep it sparse
+        row_gap="56px",
+        padding_y="32px",
         width="100%",
     )

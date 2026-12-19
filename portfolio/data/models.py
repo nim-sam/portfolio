@@ -67,6 +67,19 @@ class Project:
 
 
 @dataclass(frozen=True)
-class AboutBlock:
-    text: str
-    lead: bool = False  # True renders as an emphasized lead-in line
+class Photo:
+    src: str
+    alt: str = ""
+    vertical: bool = False  # portrait prints are 3:4, landscape prints 4:3
+    # Which part stays visible when cropped to that shape (CSS object-position).
+    focus: str = "center"
+
+
+@dataclass(frozen=True)
+class PhotoStack:
+    """A small deck of prints in the About gallery; clicking cycles the top one."""
+
+    photos: list[Photo]
+    caption: str = ""
+    size: str = "md"  # "sm" | "md" | "lg"
+    nudge: str = "0px"  # vertical offset on wide screens, for an uneven hang
