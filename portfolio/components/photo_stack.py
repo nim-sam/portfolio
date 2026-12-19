@@ -1,7 +1,8 @@
-"""A deck of layered prints; clicking sends the top print to the bottom.
+"""A deck of layered prints that can be shuffled and opened in a lightbox.
 
 The rendered markup already shows the deck at rest. assets/js/photo_stack.js
-takes over on load and animates the shuffling entirely in the browser.
+takes over on load: it animates the shuffling and runs the lightbox (blurred
+backdrop, prints that tilt under the cursor) entirely in the browser.
 """
 
 import reflex as rx
@@ -73,45 +74,56 @@ def _card(stack: PhotoStack, i: int, photo: Photo) -> rx.Component:
     )
 
 
-def photo_stack(stack: PhotoStack) -> rx.Component:
-    many = len(stack.photos) > 1
-    depth = (min(len(stack.photos), VISIBLE) - 1) * OFFSET_PX
-    interactive = (
-        {
-            "custom_attrs": {"data-photo-stack": ""},
-            "role": "button",
-            "tab_index": 0,
-            "aria_label": f"{stack.caption or 'Photos'}: show next photo",
-            "cursor": "pointer",
-            # Lift the top print a little on hover to invite a click.
-            "_hover": {"& [data-top]": {"translate": "0 -4px"}},
-            "_focus_visible": {"outline": f"1px solid {colors.BORDER_STRONG}", "outline_offset": "8px"},
-        }
-        if many
-        else {}
+def _next_button(stack: PhotoStack) -> rx.Component:
+    """Counter that doubles as the shuffle control: sends the top print back."""
+    return rx.el.button(
+        rx.text(f"1/{len(stack.photos)}", custom_attrs={"data-stack-count": ""}, size="1"),
+        rx.icon("chevron-right", size=12),
+        custom_attrs={"data-stack-next": ""},
+        type="button",
+        aria_label=f"{stack.caption or 'Photos'}: next photo",
+        display="flex",
+        align_items="center",
+        gap="2px",
+        padding="2px 2px 2px 6px",
+        margin_right="-2px",
+        border_radius="4px",
+        font_family=fonts.DISPLAY,
+        color=colors.TEXT_DIM,
+        cursor="pointer",
+        _hover={"color": colors.TEXT_STRONG, "bg": colors.HOVER},
+        transition="color 0.15s, background 0.15s",
     )
+
+
+def photo_stack(stack: PhotoStack) -> rx.Component:
+    """Click a print to view it large; the counter button shuffles the deck."""
+    depth = (min(len(stack.photos), VISIBLE) - 1) * OFFSET_PX
     return rx.vstack(
         rx.box(
             *[_card(stack, i, p) for i, p in enumerate(stack.photos)],
+            custom_attrs={"data-photo-stack": ""},
+            role="button",
+            tab_index=0,
+            aria_label=f"{stack.caption or 'Photos'}: view photo",
+            aria_haspopup="dialog",
+            cursor="zoom-in",
+            # Lift the top print a little on hover to invite a click.
+            _hover={"& [data-top]": {"translate": "0 -4px"}},
+            _focus_visible={"outline": f"1px solid {colors.BORDER_STRONG}", "outline_offset": "8px"},
             position="relative",
             width="100%",
             aspect_ratio="{}/{}".format(*_frame(stack)),
             margin_right=f"{depth}px",
             margin_bottom=f"{depth}px",
-            **interactive,
         ),
         rx.hstack(
             rx.text(stack.caption, size="1", font_family=fonts.DISPLAY, color=colors.TEXT_SUBTLE),
             rx.spacer(),
-            rx.text(
-                f"1/{len(stack.photos)}" if many else "",
-                custom_attrs={"data-stack-count": ""},
-                size="1",
-                font_family=fonts.DISPLAY,
-                color=colors.TEXT_DIM,
-            ),
+            _next_button(stack) if len(stack.photos) > 1 else rx.fragment(),
             width="100%",
-            padding_top="10px",
+            align="center",
+            padding_top="8px",
         ),
         width=STACK_WIDTHS.get(stack.size, STACK_WIDTHS["md"]),
         max_width="100%",

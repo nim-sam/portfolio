@@ -3,6 +3,8 @@
 Two layouts, picked at runtime by assets/js/carousel.js:
   * scroll: fixed-height slides overflow horizontally; snap scrolling + arrows.
   * fit:    all slides fit, so they grow to fill the width at equal heights.
+
+Image slides open in the shared lightbox when clicked.
 """
 
 import reflex as rx
@@ -41,6 +43,19 @@ def _media(item: Media) -> rx.Component:
 
 def _slide(item: Media) -> rx.Component:
     aspect = item.aspect or DEFAULT_ASPECT
+    # Image slides open in the lightbox (assets/js/lightbox.js); videos don't.
+    zoomable = (
+        {}
+        if item.is_video
+        else {
+            "role": "button",
+            "tab_index": 0,
+            "aria_label": f"View {item.alt}" if item.alt else "View image",
+            "aria_haspopup": "dialog",
+            "cursor": "zoom-in",
+            "_focus_visible": {"outline": f"1px solid {colors.BORDER_STRONG}", "outline_offset": "2px"},
+        }
+    )
     return rx.box(
         _media(item),
         class_name="carousel-slide",
@@ -56,6 +71,7 @@ def _slide(item: Media) -> rx.Component:
         border_color=colors.BORDER,
         bg=colors.RAISED,
         overflow="hidden",
+        **zoomable,
     )
 
 

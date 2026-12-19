@@ -1,3 +1,173 @@
 body {
     /* overflow-y: hidden;*/
 }
+
+/* Photo lightbox (built by assets/js/lightbox.js). */
+
+:root {
+    /* Same ease-in-out curve as the rest of the site (styles/motion.py). */
+    --lightbox-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --lightbox-duration: 0.55s; /* keep in sync with PICK_MS in lightbox.js */
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px 16px;
+    visibility: hidden;
+}
+
+.lightbox.open,
+.lightbox.closing {
+    visibility: visible;
+}
+
+.lightbox.closing {
+    pointer-events: none; /* the page is usable again while the print lands */
+}
+
+/* The blurred backdrop fades on its own, so the print flying in from the
+   deck stays fully opaque the whole way. */
+.lightbox::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--gray-1) 55%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    transition: opacity var(--lightbox-duration) var(--lightbox-ease);
+}
+
+.lightbox.open::before {
+    opacity: 1;
+}
+
+.lightbox-figure,
+.lightbox-btn {
+    position: relative; /* above the backdrop */
+}
+
+.lightbox-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* Controls and caption fade in once the print is on its way. */
+.lightbox-btn,
+.lightbox-figure figcaption {
+    opacity: 0;
+    transition: opacity 0.25s var(--lightbox-ease), color 0.15s, background 0.15s;
+}
+
+.lightbox.open .lightbox-btn,
+.lightbox.open .lightbox-figure figcaption {
+    opacity: 1;
+    transition: opacity 0.35s var(--lightbox-ease) 0.25s, color 0.15s, background 0.15s;
+}
+
+/* The frame stays still and catches the pointer; the photo inside tilts. */
+.lightbox-frame {
+    perspective: 1100px;
+}
+
+.lightbox-photo {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    transform-style: preserve-3d;
+    will-change: transform;
+    cursor: pointer;
+}
+
+.lightbox-photo img {
+    display: block;
+    max-width: min(84vw, 1100px);
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox-shade {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.lightbox-figure figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: "DM mono", monospace;
+    font-size: 12px;
+    color: var(--gray-11);
+}
+
+.lightbox-count {
+    color: var(--gray-9);
+    flex-shrink: 0;
+}
+
+.lightbox-btn {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--gray-11);
+    cursor: pointer;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+    color: var(--gray-12);
+    background: var(--gray-4);
+    outline: none;
+}
+
+.lightbox-btn[hidden] {
+    visibility: hidden;
+    display: grid;
+}
+
+.lightbox-btn.lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+/* Phones: arrows overlay the bottom corners instead of flanking the photo. */
+@media (max-width: 640px) {
+    .lightbox-prev,
+    .lightbox-next {
+        position: absolute;
+        bottom: 16px;
+    }
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+    .lightbox-photo img { max-width: 92vw; max-height: 70vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox::before,
+    .lightbox-btn,
+    .lightbox-figure figcaption {
+        transition: none !important;
+    }
+}

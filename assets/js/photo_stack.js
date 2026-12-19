@@ -1,13 +1,20 @@
-// Photo stacks: clicking a stack throws the top print aside, then slides it
-// back in at the bottom of the deck. Works on click, tap, Enter and Space.
+// Photo stacks.
+//   * Deck: the counter button under a stack throws the top print aside, then
+//     slides it back in at the bottom.
+//   * Lightbox (assets/js/lightbox.js): clicking a stack picks its top print
+//     up off the deck. Browsing moves through the stack, and closing puts the
+//     print being viewed back on top of the deck.
 
 (function () {
   const OFFSET = 7; // px between layered prints
   const VISIBLE = 3; // prints deeper than this fade out
   const FLY_MS = 320;
+  const CARD_RADIUS = 8; // px, matches PHOTO_RADIUS in photo_stack.py
 
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cardsOf = (stack) => Array.from(stack.querySelectorAll("[data-card]"));
+
+  // ---------------------------------------------------------------- deck
 
   function layout(stack) {
     const cards = cardsOf(stack);
@@ -52,17 +59,61 @@
     }, FLY_MS);
   }
 
+  // Put card ``cardIndex`` on top, keeping the deck's cyclic order.
+  function bringToTop(stack, cardIndex) {
+    while (stack._order[0] !== cardIndex) stack._order.push(stack._order.shift());
+    layout(stack);
+  }
+
+  // ------------------------------------------------------------ lightbox
+
+  // Where a deck card sits on screen, ignoring its deck transforms (as the top
+  // card it isn't offset, only tilted by its own rotation).
+  function cardPlace(card) {
+    const r = card.offsetParent.getBoundingClientRect();
+    return {
+      cx: r.left + card.offsetLeft + card.offsetWidth / 2,
+      cy: r.top + card.offsetTop + card.offsetHeight / 2,
+      w: card.offsetWidth,
+      h: card.offsetHeight,
+      rot: Number(card.dataset.rot) || 0,
+      radius: CARD_RADIUS,
+    };
+  }
+
+  // Browse the deck from its top print; closing leaves the last viewed on top.
+  function open(stack) {
+    const cards = cardsOf(stack);
+    const order = stack._order.slice(); // deck order when opened
+    const card = (i) => cards[order[i]];
+    window.Lightbox.open({
+      count: cards.length,
+      start: 0,
+      item: (i) => {
+        const img = card(i).querySelector("img");
+        return { src: img.getAttribute("src"), alt: img.alt, label: `${order[i] + 1}/${cards.length}` };
+      },
+      element: card,
+      place: (i) => cardPlace(card(i)),
+      reveal: (i) => bringToTop(stack, order[i]),
+    });
+  }
+
+  // ---------------------------------------------------------------- init
+
   function init(stack) {
     if (stack._order) return;
     stack._order = cardsOf(stack).map((_, i) => i);
     layout(stack);
-    stack.addEventListener("click", () => next(stack));
+    stack.addEventListener("click", () => open(stack));
     stack.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        next(stack);
+        open(stack);
       }
     });
+    const nextButton = stack.parentElement.querySelector("[data-stack-next]");
+    if (nextButton) nextButton.addEventListener("click", () => next(stack));
   }
 
   // Stacks are rendered by React after load, so pick them up as they appear.
