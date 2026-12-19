@@ -1,0 +1,85 @@
+"""Full-height landing block: name, tagline, badges and contact blurb."""
+
+import reflex as rx
+
+from portfolio.components.badges import icon_badge
+from portfolio.components.images import protected_image
+from portfolio.components.links import inline_link
+from portfolio.components.panel import panel
+from portfolio.components.spacing import vspace
+from portfolio.data import profile
+from portfolio.styles import colors, fonts
+
+
+def _title() -> rx.Component:
+    return rx.hstack(
+        protected_image(profile.LOGO, width="8em"),
+        rx.vstack(
+            rx.heading(profile.NAME, size="9", font_family=fonts.DISPLAY),
+            rx.text(profile.TAGLINE, color=colors.TEXT_SUBTLE),
+        ),
+        align="end",
+    )
+
+
+def _contact_blurb() -> rx.Component:
+    return rx.text(
+        "Let's connect on  ",
+        inline_link(profile.LINKEDIN),
+        " or check out my work on ",
+        inline_link(profile.GITHUB),
+        ". ",
+        "For inquiries, ",
+        inline_link(profile.EMAIL, label="email"),
+        " me.",
+        font_family=fonts.DISPLAY,
+        font_size="14px",
+        direction="column",
+        color=colors.TEXT_MUTED,
+    )
+
+
+def _intro_card() -> rx.Component:
+    return panel(
+        rx.flex(
+            icon_badge("graduation_cap", profile.PROGRAM_BADGE),
+            icon_badge("map_pin", profile.LOCATION),
+            gap="8px",
+            flex_wrap="wrap",
+        ),
+        #rx.divider(),
+        rx.text(
+            profile.SUMMARY,
+            width="100%",
+            font_size="16px",
+            weight="light",
+            font_family=fonts.DISPLAY,
+            color=colors.TEXT_MUTED,
+        ),
+        vspace("1.5em"),
+        _contact_blurb(),
+        width="100%",
+    )
+
+
+def hero_section() -> rx.Component:
+    return rx.vstack(
+        rx.center(
+            rx.vstack(
+                _title(),
+                rx.vstack(),
+                _intro_card(),
+                vspace("1em"),
+                vspace("1em"),
+                rx.vstack(
+                    rx.icon("chevrons_down", justify="start"),
+                    width="100%",
+                    align="center",
+                ),
+                width="100%",
+            ),
+            height="90vh",
+            width="100%",
+        ),
+        width="100%",
+    )

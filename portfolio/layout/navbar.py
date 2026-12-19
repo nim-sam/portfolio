@@ -1,0 +1,73 @@
+"""Fixed top navigation bar with desktop and mobile variants."""
+
+import reflex as rx
+
+from portfolio.components.images import protected_image
+from portfolio.components.links import nav_link
+from portfolio.data import profile
+from portfolio.data.navigation import NAV_ITEMS
+from portfolio.styles import colors, fonts
+from portfolio.utils.scroll import scroll_to, scroll_to_top
+
+
+def _home_link(*children) -> rx.Component:
+    return rx.link(
+        rx.hstack(*children, align_items="center"),
+        href="/",
+        underline="none",
+        color=colors.TEXT_STRONG,
+        on_click=[rx.prevent_default, scroll_to_top()],
+    )
+
+
+def _desktop() -> rx.Component:
+    return rx.hstack(
+        _home_link(
+            rx.heading(profile.NAME, size="3", weight="bold", font_family=fonts.DISPLAY),
+            rx.heading(f"/ {profile.HANDLE}", size="2", weight="light"),
+        ),
+        rx.hstack(
+            *[nav_link(item) for item in NAV_ITEMS],
+            justify="end",
+            spacing="5",
+        ),
+        justify="between",
+        align_items="center",
+    )
+
+
+def _mobile() -> rx.Component:
+    return rx.hstack(
+        _home_link(
+            protected_image(profile.LOGO, width="2.50em", height="auto", border_radius="25%"),
+            rx.heading(profile.NAME, size="5", weight="bold"),
+            rx.heading(f"/ {profile.HANDLE}", size="3", weight="light"),
+        ),
+        rx.menu.root(
+            rx.menu.trigger(rx.icon("menu", size=30)),
+            rx.menu.content(
+                *[
+                    rx.menu.item(item.label, on_select=scroll_to(item.anchor))
+                    for item in NAV_ITEMS
+                ],
+            ),
+            justify="end",
+        ),
+        justify="between",
+        align_items="center",
+    )
+
+
+def navbar() -> rx.Component:
+    return rx.box(
+        rx.desktop_only(_desktop()),
+        rx.mobile_and_tablet(_mobile()),
+        bg=colors.BG_TRANSLUCENT,
+        border_bottom_width="1px",
+        border_bottom_color=colors.BORDER_SUBTLE,
+        padding="1em",
+        position="fixed",
+        z_index="5",
+        width="100%",
+        backdrop_filter="blur(3px)",
+    )
