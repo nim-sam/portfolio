@@ -21,6 +21,12 @@
   const DRIFT = 0.9; // px per frame pull toward the nodal lines
   const SHAKE = 2.2; // px per frame jostle at a full antinode
   const NOISE = 0.4; // px per frame jostle everywhere, so lines never freeze
+  // Grains on a line slide along it at random (not across it), spreading the
+  // sand evenly so lines stay continuous instead of collecting in clumps.
+  const SLIDE = 1.6; // px per frame
+  // Fraction of grains re-dropped at random each frame. They fall onto the
+  // nearest line, so piles left over from earlier patterns slowly dissolve.
+  const RESPAWN = 0.001;
   const EASE = 0.04; // how quickly the frequency follows the scroll
   const GRAIN_ALPHA = 34; // opacity one grain adds to its pixel (of 255)
   const MAX_ALPHA = 105; // where piled-up grains stop getting brighter
@@ -110,9 +116,16 @@
       // Gradient descent on f², capped so grains glide rather than teleport.
       const g = Math.hypot(field[1], field[2]) || 1;
       const pull = (-DRIFT * Math.sign(f) * Math.min(Math.abs(f) * 4, 1)) / g;
-      const jolt = SHAKE * Math.min(Math.abs(f) * 0.5, 1) + NOISE;
-      let x = xs[i] + pull * field[1] + (Math.random() - 0.5) * 2 * jolt;
-      let y = ys[i] + pull * field[2] + (Math.random() - 0.5) * 2 * jolt;
+      const shake = Math.min(Math.abs(f) * 0.5, 1); // 0 on a line, 1 at an antinode
+      const jolt = SHAKE * shake + NOISE;
+      // Along the line = perpendicular to the gradient; strongest on the line.
+      const slide = (Math.random() - 0.5) * 2 * SLIDE * (1 - shake) / g;
+      let x = xs[i] + pull * field[1] - slide * field[2] + (Math.random() - 0.5) * 2 * jolt;
+      let y = ys[i] + pull * field[2] + slide * field[1] + (Math.random() - 0.5) * 2 * jolt;
+      if (Math.random() < RESPAWN) {
+        x = Math.random() * w;
+        y = Math.random() * h;
+      }
       // Grains bounce off the screen edges.
       if (x < 0) x = -x; else if (x >= w) x = 2 * w - x - 1;
       if (y < 0) y = -y; else if (y >= h) y = 2 * h - y - 1;
