@@ -15,3 +15,8 @@ def panel(*children, padding: str = "40px", **props) -> rx.Component:
         bg=colors.PANEL,
         **props,
     )
+
+
+def entry_card(*children, **props) -> rx.Component:
+    """Full-width, compact panel that holds one entry (job, project, education)."""
+    return panel(*children, padding="16px", width="100%", **props)

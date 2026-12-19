@@ -26,6 +26,7 @@ def _transition(*properties: str) -> str:
 def _chevron(is_open) -> rx.Component:
     return rx.icon(
         "chevron-down",
+        flex_shrink="0",
         scale="70%",
         opacity="50%",
         transform=rx.cond(is_open, "rotate(180deg)", "rotate(0deg)"),

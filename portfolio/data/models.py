@@ -22,22 +22,21 @@ class NavItem:
 
 @dataclass(frozen=True)
 class Education:
-    id: str
     image: str
     program: str
     school: str
     date: str
-    points: list[str] = field(default_factory=list)
+    gpa: str | None = None
 
 
 @dataclass(frozen=True)
 class Job:
-    id: str
-    image: str
+    image: str | None  # logo path; None shows a placeholder icon
     title: str
     company: str
     date: str
-    points: list[str] = field(default_factory=list)
+    summary: str = ""  # one-liner under the title
+    compact: bool = False  # True: one plain line (title, company, dates), no summary
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,7 @@ class Project:
     name: str
     skills: list[str]
     description: str
-    url: str
+    url: str | None  # repo / demo link; None renders the title without a link
     points: list[str] = field(default_factory=list)
 
 
