@@ -5,7 +5,7 @@ import reflex as rx
 from portfolio.components import carousel, chladni, lightbox, photo_stack
 from portfolio.data import profile
 from portfolio.pages.index import index
-from portfolio.styles.theme import BASE_STYLE, STYLESHEETS, THEME
+from portfolio.styles.theme import BASE_STYLE, FORCE_DARK_SCRIPT, STYLESHEETS, THEME
 from portfolio.utils import scroll
 
 app = rx.App(
@@ -13,6 +13,7 @@ app = rx.App(
     style=BASE_STYLE,
     theme=THEME,
     head_components=[
+        FORCE_DARK_SCRIPT,  # first, before Reflex picks the color mode
         scroll.SCRIPT,
         lightbox.SCRIPT,
         carousel.SCRIPT,

@@ -5,7 +5,7 @@ import reflex as rx
 from portfolio.components.photo_stack import photo_stack
 from portfolio.components.note_block import note_block
 from portfolio.data.gallery import GALLERY, INTRO
-from portfolio.data.models import PhotoStack
+from portfolio.data.models import Note, PhotoStack
 from portfolio.styles import colors, fonts
 
 
@@ -22,14 +22,45 @@ def _intro() -> rx.Component:
     )
 
 
-def _gallery() -> rx.Component:
+def _rows(items: list[PhotoStack | Note]) -> list[list[PhotoStack | Note]]:
+    """Group the gallery into rows of one stack plus the note beside it.
+
+    A note listed right after a stack sits to its right; a note listed right
+    before a stack sits to its left. Anything unpaired gets a row of its own.
+    """
+    rows: list[list[PhotoStack | Note]] = []
+    row: list[PhotoStack | Note] = []
+    for item in items:
+        has_stack = any(isinstance(i, PhotoStack) for i in row)
+        has_note = any(isinstance(i, Note) for i in row)
+        full = (has_stack and has_note) or (has_stack and isinstance(item, PhotoStack)) or (
+            has_note and isinstance(item, Note)
+        )
+        if full:
+            rows.append(row)
+            row = []
+        row.append(item)
+    if row:
+        rows.append(row)
+    return rows
+
+
+def _row(items: list[PhotoStack | Note]) -> rx.Component:
     return rx.flex(
-        *[photo_stack(item) if isinstance(item, PhotoStack) else note_block(item) for item in GALLERY],
-        flex_wrap="wrap",
-        justify="center",  # a lone item on its own row sits centered
-        align="center",  # notes sit vertically centered beside their stack
-        column_gap="clamp(48px, 12%, 140px)",  # generous gaps keep it sparse
-        row_gap="56px",
+        *[photo_stack(i) if isinstance(i, PhotoStack) else note_block(i) for i in items],
+        flex_direction=["column", "column", "row"],  # side by side once there's room
+        justify="center",
+        align="center",  # the note sits vertically centered on its stack
+        gap="clamp(48px, 12%, 140px)",  # generous gaps keep it sparse
+        width="100%",
+    )
+
+
+def _gallery() -> rx.Component:
+    return rx.vstack(
+        *[_row(r) for r in _rows(GALLERY)],
+        spacing="0",
+        gap="56px",
         width="100%",
     )
 
