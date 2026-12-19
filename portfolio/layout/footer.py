@@ -10,7 +10,7 @@ from portfolio.styles import colors
 
 def _signature() -> rx.Component:
     return rx.vstack(
-        rx.text(profile.FOOTER_QUOTE, font_size="13px"),
+        rx.text(profile.FOOTER_QUOTE, font_size="11px"),
         rx.flex(
             protected_image(profile.LOGO, width="2.25em", height="auto", border_radius="25%"),
             rx.heading(profile.COPYRIGHT, size="2", weight="bold"),

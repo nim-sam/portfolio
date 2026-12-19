@@ -19,7 +19,6 @@ EMAIL = Link("Email", "mailto:nadeem.samaali@mail.mcgill.ca", external=False)
 CONTACT_LINKS = [LINKEDIN, GITHUB, EMAIL]
 
 FOOTER_QUOTE = (
-    '"Spiteful learning leads to innovation… and occasionally a functioning '
-    'portfolio." - Unknown'
+    'P.S. I am NOT a web developer my any means. For this website, I used the \'reflex\' library which allowed me to code front-end pages in pure python.'
 )
 COPYRIGHT = f"© 2026 {NAME}, All rights reserved"
