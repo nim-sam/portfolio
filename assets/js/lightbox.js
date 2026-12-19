@@ -21,6 +21,7 @@
   const PICK_MS = 550; // keep in sync with --lightbox-duration in styles.css
   const PICK_EASE = "cubic-bezier(0.65, 0, 0.35, 1)"; // the site's ease-in-out
   const PHOTO_RADIUS = 10; // px, the print while open
+  const SWAP_MS = 420; // sliding from one photo to the next
 
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -121,12 +122,82 @@
     const many = source.count > 1;
     counter.textContent = many ? it.label || `${index + 1}/${source.count}` : "";
     prevBtn.hidden = nextBtn.hidden = !many;
+    // Decode the neighbours ahead of time so sliding to them starts at once.
+    if (many) {
+      for (const d of [1, -1]) {
+        const pre = new Image();
+        pre.src = source.item((index + d + source.count) % source.count).src;
+        pre.decode().catch(() => {});
+      }
+    }
   }
 
-  function step(dir) {
+  // Slide to the next/previous photo: the current one glides out one way while
+  // the new one slides in from the other side.
+  async function step(dir) {
     if (!source || source.count < 2) return;
     index = (index + dir + source.count) % source.count;
+    if (reduceMotion()) return show();
+
+    const distance = Math.min(260, window.innerWidth * 0.3);
+    const ease = `${SWAP_MS}ms ${PICK_EASE}`;
+
+    // A snapshot of the outgoing photo, pinned where it is, slides away.
+    const r = photo.getBoundingClientRect();
+    const ghost = photo.cloneNode(true);
+    ghost.classList.add("lightbox-ghost");
+    Object.assign(ghost.style, {
+      position: "fixed",
+      left: `${r.left}px`,
+      top: `${r.top}px`,
+      width: `${r.width}px`,
+      height: `${r.height}px`,
+      margin: "0",
+      transform: photo.style.transform || "none",
+      transition: `transform ${ease}, opacity ${ease}`,
+      pointerEvents: "none",
+    });
+    box.appendChild(ghost);
+
+    settled = false;
+    shade.style.opacity = "0";
     show();
+    if (!img.complete) await img.decode().catch(() => {});
+
+    // The incoming photo starts off to the side and slides into place.
+    photo.style.transition = "none";
+    photo.style.transform = `translateX(${dir * distance}px)`;
+    photo.style.opacity = "0";
+    void photo.offsetWidth;
+    photo.style.transition = `transform ${ease}, opacity ${ease}`;
+    photo.style.transform = "none";
+    photo.style.opacity = "1";
+    ghost.style.transform = `translateX(${-dir * distance}px)`;
+    ghost.style.opacity = "0";
+
+    // Clean up when each slide really ends (they can start a frame or two
+    // late); the timeouts are only safety nets.
+    const once = (el, fn) => {
+      let done = false;
+      const run = () => {
+        if (done) return;
+        done = true;
+        el.removeEventListener("transitionend", onEnd);
+        fn();
+      };
+      const onEnd = (e) => {
+        if (e.target === el && e.propertyName === "transform") run();
+      };
+      el.addEventListener("transitionend", onEnd);
+      setTimeout(run, SWAP_MS + 400);
+    };
+    once(ghost, () => ghost.remove());
+    const token = (step.token = (step.token || 0) + 1);
+    once(photo, () => {
+      if (token !== step.token || !source) return; // superseded by another step
+      photo.style.transition = "";
+      settled = true; // tilting allowed again
+    });
   }
 
   // Transform + clip that make the open print look exactly like it does on
@@ -191,6 +262,7 @@
     box.classList.remove("closing");
     source = src;
     index = src.start || 0;
+    photo.style.opacity = "1";
     returnFocus = document.activeElement;
     settled = false;
     shade.style.opacity = "0";
@@ -219,6 +291,8 @@
     if (!source) return;
     const src = source, i = index;
     source = null;
+    box.querySelectorAll(".lightbox-ghost").forEach((g) => g.remove());
+    photo.style.opacity = "1";
     settled = false;
     if (src.reveal) src.reveal(i);
     shade.style.opacity = "0";
