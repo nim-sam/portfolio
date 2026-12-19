@@ -6,11 +6,20 @@ from portfolio.components.photo_stack import photo_stack
 from portfolio.components.note_block import note_block
 from portfolio.data.gallery import GALLERY, INTRO
 from portfolio.data.models import PhotoStack
-from portfolio.styles import colors
+from portfolio.styles import colors, fonts
 
 
 def _intro() -> rx.Component:
-    return rx.text(INTRO, size="3", color=colors.TEXT, line_height="1.7", width="100%")
+    """Same type as the hero's summary line."""
+    return rx.text(
+        INTRO,
+        font_size="16px",
+        weight="light",
+        font_family=fonts.DISPLAY,
+        color=colors.TEXT_MUTED,
+        line_height="1.7",
+        width="100%",
+    )
 
 
 def _gallery() -> rx.Component:

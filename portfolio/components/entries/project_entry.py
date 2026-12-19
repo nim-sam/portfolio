@@ -1,6 +1,6 @@
 import reflex as rx
 
-from portfolio.components.badges import skill_badge
+from portfolio.components.badges import featured_badge, skill_badge
 from portfolio.components.carousel import media_carousel
 from portfolio.components.collapsible import collapsible, transition
 from portfolio.components.entries.parts import entry_description, entry_title
@@ -60,7 +60,12 @@ def _media_hint(project: Project, is_open) -> rx.Component:
 def _header(project: Project, is_open=None) -> rx.Component:
     return rx.vstack(
         rx.flex(
-            rx.flex(_title_link(project), gap="16px"),
+            rx.flex(
+                _title_link(project),
+                featured_badge() if project.featured else rx.fragment(),
+                gap="12px",
+                align="center",
+            ),
             rx.flex(
                 *[skill_badge(skill) for skill in project.skills],
                 gap="8px",

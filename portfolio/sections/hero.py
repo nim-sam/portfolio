@@ -29,7 +29,7 @@ def _contact_blurb() -> rx.Component:
     return rx.text(
         "Let's connect on  ",
         inline_link(profile.LINKEDIN),
-        " or check out my work on ",
+        "! You check out my work on ",
         inline_link(profile.GITHUB),
         ". ",
         "For inquiries, ",
@@ -50,6 +50,7 @@ def _intro_card() -> rx.Component:
             gap="8px",
             flex_wrap="wrap",
         ),
+        vspace("1px"),
         #rx.divider(),
         rx.text(
             profile.SUMMARY,
@@ -59,7 +60,7 @@ def _intro_card() -> rx.Component:
             font_family=fonts.DISPLAY,
             color=colors.TEXT_MUTED,
         ),
-        vspace("1.5em"),
+        vspace("1px"),
         _contact_blurb(),
         width="100%",
     )
@@ -71,6 +72,7 @@ def hero_section() -> rx.Component:
         rx.center(
             rx.vstack(
                 _title(),
+                vspace("1px"),
                 rx.vstack(),
                 _intro_card(),
                 vspace("1em"),

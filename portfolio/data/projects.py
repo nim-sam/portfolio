@@ -1,7 +1,8 @@
 """Featured projects, rendered in the order listed.
 
 A project's carousel shows every image/video in its ``media_dir`` (a folder
-under assets/); a captions.txt there sets descriptions and order.
+under assets/); a captions.txt there sets descriptions and order. Set
+``featured=True`` to badge a project and list it first.
 """
 
 from portfolio.data.models import Project
@@ -14,6 +15,7 @@ PROJECTS = [
         description="Acoustic Morse code communication between two STM32 boards over ultrasound. Course project for Microprocessors.",
         url="https://github.com/nim-sam/morse32",
         media_dir="projects/morse32",
+        featured=True,
     ),
     Project(
         id="tandem",
@@ -30,6 +32,7 @@ PROJECTS = [
         description="CLI for self-hosting LAN-accessible Git servers on your local machine. Built at McHacks13.",
         url="https://github.com/nim-sam/gitport",
         media_dir="projects/gitport",
+        featured=True,
     ),
     Project(
         id="brickpi",

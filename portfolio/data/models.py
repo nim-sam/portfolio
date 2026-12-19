@@ -68,6 +68,7 @@ class Project:
     # Folder under assets/ whose images/videos fill the carousel (see
     # utils/assets.py); None: the card doesn't expand.
     media_dir: str | None = None
+    featured: bool = False  # shows a "Featured" badge and lists the project first
 
     @property
     def media(self) -> list[Media]:
