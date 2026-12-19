@@ -1,0 +1,3 @@
+# Description shown for each file (and the order they appear in).
+main.webp: DeadLocked game screen in the terminal
+login.webp: DeadLocked login screen

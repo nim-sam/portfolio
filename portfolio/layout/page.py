@@ -26,4 +26,5 @@ def page_template(content: rx.Component) -> rx.Component:
         ),
         height="100%",
         width="100%",
+        overflow_x="clip",  # full-width layers (the hero's charms) never add a sideways scroll
     )

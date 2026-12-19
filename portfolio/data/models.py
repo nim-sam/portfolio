@@ -1,6 +1,8 @@
 """Plain data shapes for the site's content, decoupled from any UI code."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+
+from portfolio.utils.assets import folder_media
 
 
 @dataclass(frozen=True)
@@ -63,7 +65,15 @@ class Project:
     skills: list[str]
     description: str
     url: str | None  # repo / demo link; None renders the title without a link
-    media: list[Media] = field(default_factory=list)  # empty: card doesn't expand
+    # Folder under assets/ whose images/videos fill the carousel (see
+    # utils/assets.py); None: the card doesn't expand.
+    media_dir: str | None = None
+
+    @property
+    def media(self) -> list[Media]:
+        if self.media_dir is None:
+            return []
+        return [Media(f.url, f.alt, f.aspect, f.poster) for f in folder_media(self.media_dir)]
 
 
 @dataclass(frozen=True)
@@ -77,9 +87,32 @@ class Photo:
 
 @dataclass(frozen=True)
 class PhotoStack:
-    """A small deck of prints in the About gallery; clicking cycles the top one."""
+    """A small deck of prints in the About gallery, filled from a folder."""
 
-    photos: list[Photo]
+    folder: str  # under assets/; every image in it becomes a print (see utils/assets.py)
     caption: str = ""
     size: str = "md"  # "sm" | "md" | "lg"
-    nudge: str = "0px"  # vertical offset on wide screens, for an uneven hang
+
+    @property
+    def photos(self) -> list[Photo]:
+        """Portrait files become 3:4 prints, the rest 4:3."""
+        return [Photo(f.url, f.alt, vertical=f.vertical) for f in folder_media(self.folder)]
+
+
+@dataclass(frozen=True)
+class Note:
+    """A short note (a sentence or two), centered beside a photo stack in the About gallery."""
+
+    text: str
+
+
+@dataclass(frozen=True)
+class Charm:
+    """A small object lying on the hero "desk". Without ``src`` it's a placeholder."""
+
+    src: str | None = None  # ideally a cutout PNG/WebP with a transparent background
+    alt: str = ""
+    x: str = "10%"  # center, as a share of the screen width
+    y: str = "20%"  # center, as a share of the hero's height
+    size: int = 88  # px, the longer side
+    rotate: float = 0.0  # degrees

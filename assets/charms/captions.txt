@@ -1,0 +1,8 @@
+# Description for each charm, and their order around the ring: the first half
+# go down the left side, the rest down the right side, top to bottom.
+my-headphones.webp: My Sony noise-cancelling headphones
+keyboard.webp: My compact mechanical keyboard
+fox.webp: A blocky Minecraft fox figure
+camera.webp: My blue Nikon Coolpix digital camera
+nucleo-board.webp: An STM32 Nucleo development board
+tatung-computer.webp: A vintage Tatung Einstein computer

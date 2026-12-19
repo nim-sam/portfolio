@@ -19,6 +19,10 @@ VISIBLE = 3
 TILTS = [-2.5, 3, -4, 1.5, -1, 3.5]
 
 PHOTO_RADIUS = "8px"
+CAPTION_HEIGHT = 32  # px, the row under each stack
+# How far a full stack extends below its top print (back prints + caption);
+# notes are lifted by this so they center on the top print.
+BELOW_TOP_PRINT = (VISIBLE - 1) * OFFSET_PX + CAPTION_HEIGHT
 
 # Prints are normalized to one shape per orientation.
 LANDSCAPE = (4, 3)
@@ -123,10 +127,10 @@ def photo_stack(stack: PhotoStack) -> rx.Component:
             _next_button(stack) if len(stack.photos) > 1 else rx.fragment(),
             width="100%",
             align="center",
+            height=f"{CAPTION_HEIGHT}px",
             padding_top="8px",
         ),
         width=STACK_WIDTHS.get(stack.size, STACK_WIDTHS["md"]),
         max_width="100%",
-        margin_top=["0px", "0px", stack.nudge],  # uneven hang on wide screens only
         spacing="0",
     )

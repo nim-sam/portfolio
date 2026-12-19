@@ -1,0 +1,4 @@
+# Description shown for each file (and the order they appear in).
+init.gif: Terminal demo of initializing a GitPort server
+start.gif: Terminal demo of starting a GitPort server
+ssh.gif: Terminal demo of the SSH monitoring interface

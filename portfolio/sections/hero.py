@@ -1,13 +1,16 @@
-"""Full-height landing block: name, tagline, badges and contact blurb."""
+"""Full-height landing block: name, tagline, badges and contact blurb, with
+charms scattered around it like objects on a desk."""
 
 import reflex as rx
 
 from portfolio.components.badges import icon_badge
+from portfolio.components.desk import desk
 from portfolio.components.images import protected_image
 from portfolio.components.links import inline_link
 from portfolio.components.panel import panel
 from portfolio.components.spacing import vspace
 from portfolio.data import profile
+from portfolio.data.charms import CHARMS
 from portfolio.styles import colors, fonts
 
 
@@ -64,6 +67,7 @@ def _intro_card() -> rx.Component:
 
 def hero_section() -> rx.Component:
     return rx.vstack(
+        desk(CHARMS),
         rx.center(
             rx.vstack(
                 _title(),
@@ -80,6 +84,9 @@ def hero_section() -> rx.Component:
             ),
             height="90vh",
             width="100%",
+            position="relative",
+            z_index="1",  # above the charms
         ),
+        position="relative",  # the charm layer spans the hero
         width="100%",
     )

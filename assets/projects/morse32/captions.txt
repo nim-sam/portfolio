@@ -1,0 +1,4 @@
+# Description shown for each file (and the order they appear in).
+boards.webp: The two STM32 nodes side by side, each wired to an HC-SR04 sensor on a breadboard
+receiver-closeup.webp: Close-up of an HC-SR04 ultrasonic sensor and speaker wired to an STM32 board
+uart-output.webp: Decoded message "MORSE CODE" shown in a Bluetooth UART app

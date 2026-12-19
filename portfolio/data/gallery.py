@@ -1,33 +1,19 @@
-"""Photo stacks for the About gallery, hung left to right in this order.
+"""The About section: a short intro, then a sparse gallery of photo stacks
+and notes, hung left to right (wrapping onto new rows) in this order.
 
-Add photos to assets/gallery/ and list them in a stack; the first one is on
-top. Prints are cropped to 4:3, or 3:4 with ``vertical=True``; use ``focus``
-to choose which part stays visible.
+Each stack shows every photo in its folder under assets/gallery/ (portrait
+photos become 3:4 prints, the rest 4:3). A captions.txt in the folder sets
+each photo's description and the order, first one on top. Each note sits
+vertically centered beside the stack next to it.
 """
 
-from portfolio.data.models import Photo, PhotoStack
+from portfolio.data.models import Note, PhotoStack
+
+INTRO = "Write a short intro about yourself here."
 
 GALLERY = [
-    PhotoStack(
-        caption="me highlights",
-        size="lg",
-        photos=[
-            Photo("/gallery/me-2.webp", "Me at Twice's concert in Montreal", vertical=True),
-            Photo("/gallery/me-3.webp", "Me working on a coding project on my flight to Morocco", vertical=True),
-            Photo("/gallery/pocha-2025.webp", "Group photo of Pocha 2025 performers"),
-        ],
-    ),
-    PhotoStack(
-        caption="shots i took",
-        size="lg",
-        nudge="64px",
-        photos=[
-            Photo("/gallery/shot-1.webp", "Sunset breaking through clouds over a parking lot", vertical=True),
-            Photo("/gallery/shot-2.webp", "A ship crossing a wide river under a cloudy sky", vertical=True),
-            Photo("/gallery/shot-3.webp", "A plane taking off against an orange sunset", vertical=True),
-            Photo("/gallery/shot-4.webp", "A cat resting on a blue-painted step", vertical=True),
-            Photo("/gallery/shot-5.webp", "A rock ledge under a blue summer sky", vertical=True),
-            Photo("/gallery/shot-6.webp", "A blue-painted alley with stairs and market stalls", vertical=True),
-        ],
-    ),
+    PhotoStack(folder="gallery/me-highlights", caption="me highlights", size="lg"),
+    Note("A first note about yourself goes here."),
+    Note("A second note, placed beside the other stack."),
+    PhotoStack(folder="gallery/shots-i-took", caption="shots i took", size="lg"),
 ]

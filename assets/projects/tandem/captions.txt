@@ -1,0 +1,5 @@
+# Description shown for each file (and the order they appear in).
+# demo-poster.jpg is picked up automatically as demo.mp4's still frame.
+demo.mp4: Screen recording of the Tandem app planning a day
+thumbnail.webp: Tandem app screens over a Montreal transit map
+banner.webp: Tandem day planner screens

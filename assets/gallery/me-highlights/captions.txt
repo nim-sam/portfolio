@@ -1,0 +1,4 @@
+# Description shown for each photo (and the order, first one on top).
+me-2.webp: Me at Twice's concert in Montreal
+me-3.webp: Me working on a coding project on my flight to Morocco
+pocha-2025.webp: Group photo of Pocha 2025 performers
