@@ -19,6 +19,7 @@ def index() -> rx.Component:
             section_heading(navigation.ABOUT),
             about_section(),
             section_heading(navigation.EXPERIENCE),
+            rx.vstack(),
             experience_section(),
             section_heading(navigation.PROJECTS),
             projects_section(),

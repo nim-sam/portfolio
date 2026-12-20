@@ -3,11 +3,16 @@
 import reflex as rx
 
 from portfolio.components.images import protected_image
-from portfolio.components.links import nav_link
+from portfolio.components.links import nav_link, resume_nav_link
 from portfolio.data import profile
-from portfolio.data.navigation import NAV_ITEMS
+from portfolio.data.navigation import NAV_ITEMS, RESUME_FILE, RESUME_LABEL
 from portfolio.styles import colors, fonts
+from portfolio.utils.assets import ASSETS_DIR
 from portfolio.utils.scroll import scroll_to, scroll_to_top
+
+# Checked at compile time, so the button never links to a missing file.
+HAS_RESUME = (ASSETS_DIR / RESUME_FILE).is_file()
+RESUME_URL = f"/{RESUME_FILE}"
 
 
 def _home_link(*children) -> rx.Component:
@@ -28,6 +33,7 @@ def _desktop() -> rx.Component:
         ),
         rx.hstack(
             *[nav_link(item) for item in NAV_ITEMS],
+            resume_nav_link(RESUME_LABEL, RESUME_URL) if HAS_RESUME else rx.fragment(),
             justify="end",
             spacing="5",
         ),
@@ -50,6 +56,11 @@ def _mobile() -> rx.Component:
                     rx.menu.item(item.label, on_select=scroll_to(item.anchor))
                     for item in NAV_ITEMS
                 ],
+                *(
+                    [rx.menu.item(RESUME_LABEL, on_select=rx.redirect(RESUME_URL, is_external=True))]
+                    if HAS_RESUME
+                    else []
+                ),
             ),
             justify="end",
         ),

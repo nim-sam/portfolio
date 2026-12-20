@@ -40,6 +40,21 @@ def arrow_link(link: Link) -> rx.Component:
     )
 
 
+def resume_nav_link(label: str, href: str) -> rx.Component:
+    """Navbar link styled like the section links, with a small arrow since it
+    opens the resume PDF in a new tab instead of scrolling."""
+    return rx.link(
+        rx.flex(
+            rx.text(label, size="2", weight="light", font_family=fonts.DISPLAY),
+            rx.icon("arrow_up_right", size=13, stroke_width=1.5),
+            align="center",
+            gap="2px",
+        ),
+        href=href,
+        is_external=True,
+    )
+
+
 def nav_link(item: NavItem) -> rx.Component:
     """Small mono text link used in the desktop navbar; smooth-scrolls to its section."""
     return rx.link(
