@@ -24,20 +24,20 @@ TIMELINE = [
         image="/mcgill_logo.jpeg",
         program="Bachelor of Engineering (BEng) in Computer Engineering, minor in Software Engineering",
         school="McGill University",
-        date="Sep. 2024 - Present",
+        date="2024 - Present",
     ),
     Job(
         image="/csm_logo.png",
         title="Scientific Educator",
         company="Centre des sciences de Montréal",
-        date="Jun. 2024 - Aug. 2024",
+        date="2024",
         compact=True,
     ),
     Job(
         image="/atwater_logo.jpg",
         title="Digital Literacy Facilitator",
         company="Atwater Library and Computer Center",
-        date="Oct. 2022 - Jun. 2023",
+        date="2022 - 2023",
         compact=True,
     ),
 ]
