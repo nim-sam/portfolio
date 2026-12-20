@@ -10,14 +10,22 @@ from portfolio.styles import colors, fonts
 
 
 def _intro() -> rx.Component:
-    """Same type as the hero's summary line."""
-    return rx.text(
-        INTRO,
-        font_size="16px",
-        weight="light",
-        font_family=fonts.DISPLAY,
-        color=colors.TEXT_MUTED,
-        line_height="1.7",
+    """One paragraph per INTRO entry, in the same type as the hero's summary line."""
+    return rx.vstack(
+        *[
+            rx.text(
+                paragraph,
+                font_size="16px",
+                weight="light",
+                font_family=fonts.DISPLAY,
+                color=colors.TEXT_MUTED,
+                line_height="1.7",
+                width="100%",
+            )
+            for paragraph in INTRO
+        ],
+        spacing="0",
+        gap="1em",  # a blank line's worth between paragraphs
         width="100%",
     )
 

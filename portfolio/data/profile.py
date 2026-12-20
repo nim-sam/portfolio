@@ -19,6 +19,6 @@ EMAIL = Link("Email", "mailto:nadeem.samaali@mail.mcgill.ca", external=False)
 CONTACT_LINKS = [LINKEDIN, GITHUB, EMAIL]
 
 FOOTER_QUOTE = (
-    'P.S. I am NOT a web developer by any means. For this website, I used the \'reflex\' library which allowed me to code front-end pages in pure python.'
+    'P.S. This website was coded entirely in pure python thanks to the reflex library.'
 )
 COPYRIGHT = f"© 2026 {NAME}, All rights reserved"

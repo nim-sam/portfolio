@@ -1,7 +1,6 @@
 # Description shown for each photo (and the order, first one on top).
-shot-1.webp: Sunset breaking through clouds over a parking lot
-shot-2.webp: A ship crossing a wide river under a cloudy sky
+shot-1.webp: Sunset breaking through clouds over Marche Central's parking lot
+shot-2.webp: A ship crossing a the St-Lawrence river in Quebec City
 shot-3.webp: A plane taking off against an orange sunset
-shot-4.webp: A cat resting on a blue-painted step
-shot-5.webp: A rock ledge under a blue summer sky
-shot-6.webp: A blue-painted alley with stairs and market stalls
+shot-4.webp: A cat resting on a blue-painted step in Chefchaouen
+shot-6.webp: A blue-painted alley with stairs and market stalls (Chefchaouen)
